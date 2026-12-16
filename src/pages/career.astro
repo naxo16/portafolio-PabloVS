@@ -4,486 +4,290 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout 
-  title="Pablo Valdés Sandoval | Backend Developer Junior (Python, FastAPI)"
-  description="Fact Sheet técnico y perfil profesional de Pablo Valdés Sandoval. Backend Developer Junior especializado en Python, FastAPI, PostgreSQL y despliegue de sistemas de punta a punta. Abierto a oportunidades."
+<Layout
+  title="Pablo Valdés Sandoval | TNS Analista Programador & Full-Stack Developer"
+  description="Fact Sheet técnico de Pablo Valdés Sandoval. TNS Analista Programador y Full-Stack Developer con perfil T-Shape (foco en Backend, servidor, PostgreSQL, Docker y calidad verificada). Inglés B2."
 >
   <Header />
-  
-  <main class="pt-24 md:pt-28">
-    <!-- Intro / Hero Section -->
-    <section class="py-section-gap px-gutter border-b border-outline-variant/10 bg-surface-container-lowest relative overflow-hidden">
-        <div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
-        <div class="max-w-container-max mx-auto relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-            <div class="md:col-span-8 animate-on-scroll">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary mb-4 font-code-sm text-code-sm uppercase tracking-wider">
-                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                    Fact Sheet Técnico · Abierto a Oportunidades
-                </div>
-                
-                <h1 class="font-display-lg text-display-lg-mobile md:text-5xl mb-3 text-on-surface">
-                    Pablo Valdés Sandoval
-                </h1>
-                
-                <h2 class="font-headline-md text-xl md:text-2xl text-primary font-bold mb-3 leading-snug">
-                    Backend Developer Junior. Llevo sistemas de punta a punta: API, base de datos, despliegue y mantención.
-                </h2>
-                
-                <p class="font-code-sm text-sm text-on-surface-variant mb-5">
-                    🎓 Técnico de Nivel Superior en Analista Programador
-                </p>
 
-                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-6 leading-relaxed">
-                    Especializado en Python, FastAPI y PostgreSQL. Resuelvo problemas de lógica, persistencia y arquitectura limpia con base analítica. Construyo soluciones end-to-end a través de proyectos reales aplicados a negocios, en búsqueda activa de mi primer empleo formal en la industria tecnológica.
-                </p>
+  <main id="main" class="pt-16">
+    <!-- Intro / Fact Sheet -->
+    <section class="py-20 md:py-28 px-gutter border-b border-outline-variant/60">
+      <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-8 animate-on-scroll">
+          <p class="font-code-sm text-primary uppercase tracking-wider font-semibold mb-3">
+            Fact Sheet Técnico · Perfil T-Shape
+          </p>
 
-                <!-- Status & Availability Strip -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 mb-8 max-w-2xl text-sm">
-                    <div class="flex items-center gap-2.5 text-on-surface">
-                        <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">location_on</span>
-                        <span><strong>Ubicación:</strong> Cauquenes / Maule, Chile</span>
-                    </div>
-                    <div class="flex items-center gap-2.5 text-on-surface">
-                        <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">schedule</span>
-                        <span><strong>Disponibilidad:</strong> Inmediata · Full-Time</span>
-                    </div>
-                    <div class="flex items-center gap-2.5 text-on-surface">
-                        <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">laptop_mac</span>
-                        <span><strong>Modalidad:</strong> Remoto (Chile/Latam) o Híbrido</span>
-                    </div>
-                    <div class="flex items-center gap-2.5 text-on-surface">
-                        <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">verified</span>
-                        <span><strong>Foco:</strong> Backend · APIs REST · SQL · CI/CD</span>
-                    </div>
-                </div>
+          <h1 class="font-display-lg text-display-lg-mobile md:text-[48px] text-on-surface mb-3 leading-[1.1]">
+            Pablo Valdés Sandoval
+          </h1>
 
-                <div class="flex flex-wrap gap-4">
-                    <a href="/cv-pablo-valdes.pdf" target="_blank" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-white hover:text-primary-container transition-all shadow-[0_0_20px_rgba(203,161,53,0.4)]">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">description</span>
-                        Descargar CV
-                    </a>
-                    <a href="mailto:pablovaldescontacto@gmail.com" class="border border-primary/40 text-primary bg-primary/5 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-primary hover:text-on-primary transition-all">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">mail</span>
-                        Enviar Correo
-                    </a>
-                    <a href="https://www.linkedin.com/in/pablo-vald%C3%A9s-7a4445430/" target="_blank" rel="noopener noreferrer" class="bg-[#0077B5] text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">work</span>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/naxo16" target="_blank" rel="noopener noreferrer" class="bg-[#24292e] text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all border border-white/10">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">code</span>
-                        GitHub
-                    </a>
-                </div>
+          <p class="font-headline-md text-xl md:text-2xl text-primary font-semibold mb-5">
+            TNS Analista Programador · Full-Stack Developer (Foco Backend & Servidor)
+          </p>
+
+          <p class="font-body-lg text-on-surface-variant max-w-2xl mb-8 leading-relaxed">
+            Llevo sistemas completos desde el levantamiento y el modelado relacional hasta la interfaz responsiva y el despliegue en servidor. Uso herramientas de IA de forma responsable siendo siempre el último filtro de arquitectura, pruebas automatizadas y calidad.
+          </p>
+
+          <!-- Datos clave escaneables -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 mb-8 max-w-2xl text-sm">
+            <div>
+              <span class="font-code-sm text-[11px] uppercase text-on-surface-variant block">Modalidad</span>
+              <span class="font-semibold text-on-surface">Preferencia Remoto (Chile y Global)</span>
             </div>
-            <div class="md:col-span-4 flex justify-center animate-on-scroll">
-                <div class="w-full max-w-xs aspect-square rounded-3xl overflow-hidden border border-outline-variant/30 shadow-[0_0_30px_rgba(203,161,53,0.15)] relative group">
-                    <img src="/images/pvs-formal.jpg" alt="Pablo Valdés Sandoval" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
+            <div>
+              <span class="font-code-sm text-[11px] uppercase text-on-surface-variant block">Inglés</span>
+              <span class="font-semibold text-on-surface">Nivel B2 (Equipos y docs internacionales)</span>
             </div>
+            <div>
+              <span class="font-code-sm text-[11px] uppercase text-on-surface-variant block">Disponibilidad</span>
+              <span class="font-semibold text-on-surface">Inmediata · Full-Time, Part-Time o por proyecto</span>
+            </div>
+            <div>
+              <span class="font-code-sm text-[11px] uppercase text-on-surface-variant block">Presencial / Híbrido</span>
+              <span class="font-semibold text-on-surface">Evaluado según compensación acorde</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="/cv-pablo-valdes.pdf" target="_blank" rel="noopener noreferrer" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover:bg-secondary transition-colors">
+              <span class="material-symbols-outlined notranslate text-[20px]" translate="no">description</span>
+              Descargar CV (PDF)
+            </a>
+            <a href="mailto:pablovaldescontacto@gmail.com" class="bg-white border border-outline-variant text-on-surface px-6 py-3 rounded-xl font-semibold hover:border-on-surface transition-colors">
+              Enviar Correo
+            </a>
+            <a href="https://github.com/naxo16" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-on-surface-variant hover:text-primary px-2 py-2 transition-colors">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/pablo-vald%C3%A9s-7a4445430/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-on-surface-variant hover:text-primary px-2 py-2 transition-colors">
+              LinkedIn
+            </a>
+          </div>
         </div>
+
+        <div class="md:col-span-4 flex justify-center animate-on-scroll">
+          <div class="w-full max-w-xs aspect-square rounded-2xl overflow-hidden border border-outline-variant bg-surface-container">
+            <img src="/images/pvs-formal.jpg" alt="Pablo Valdés Sandoval" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Evidence & Real Projects Section (Demuestra en 30 segundos) -->
-    <section id="quick-evidence" class="py-section-gap px-gutter bg-surface-container-low border-b border-outline-variant/10 animate-on-scroll scroll-mt-28 md:scroll-mt-32">
-        <div class="max-w-container-max mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="font-code-sm text-code-sm text-primary uppercase tracking-widest mb-3 inline-block">Evidencia de Ingeniería en 30 Segundos</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Proyectos Reales y Arquitectura Demostrable</h2>
-                <p class="font-body-lg text-on-surface-variant leading-relaxed">
-                    Menos afirmaciones teóricas y más evidencia verificable. Así es como aplico el backend en problemas operativos concretos:
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
-                <!-- Flagship Project: Fiscalis -->
-                <div class="lg:col-span-7 glass-card p-8 md:p-10 rounded-3xl border border-primary/30 flex flex-col justify-between relative overflow-hidden group hover:border-primary/60 transition-all shadow-[0_0_30px_rgba(203,161,53,0.15)]">
-                    <div class="relative z-10">
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                            <span class="font-code-sm text-xs px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/40 font-bold uppercase tracking-wider">
-                                Proyecto Insignia · Backend End-to-End
-                            </span>
-                            <span class="font-code-sm text-xs text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full">
-                                2026 · MVP en Pruebas
-                            </span>
-                        </div>
-
-                        <h3 class="font-headline-md text-2xl md:text-3xl text-on-surface font-bold mb-3">
-                            Fiscalis: Digitalización y Trazabilidad Operativa en Terreno
-                        </h3>
-                        <p class="font-body-md text-on-surface-variant mb-6 leading-relaxed">
-                            <strong>El problema real:</strong> La empresa sufría una redundancia operativa crítica. Los operadores registraban los mismos datos tres veces (cuadernos de papel, mensajes de WhatsApp y digitación manual en el ERP), generando retrasos y errores continuos de transcripción.
-                        </p>
-
-                        <div class="space-y-4 mb-8">
-                            <h4 class="font-label-caps text-xs text-primary uppercase tracking-widest">Solución Técnica y Arquitectura</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                                <div class="p-3.5 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                                    <p class="font-bold text-on-surface mb-1 flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined notranslate text-primary text-[18px]" translate="no">api</span>
-                                        API RESTful (FastAPI)
-                                    </p>
-                                    <p class="text-on-surface-variant text-xs">Endpoints asíncronos para ingesta directa desde terreno con validación estricta de payloads vía esquemas Pydantic.</p>
-                                </div>
-                                <div class="p-3.5 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                                    <p class="font-bold text-on-surface mb-1 flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined notranslate text-primary text-[18px]" translate="no">database</span>
-                                        PostgreSQL Normalizado
-                                    </p>
-                                    <p class="text-on-surface-variant text-xs">Modelo relacional en 3FN garantizando integridad referencial, transaccionalidad e índices para consulta rápida.</p>
-                                </div>
-                                <div class="p-3.5 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                                    <p class="font-bold text-on-surface mb-1 flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined notranslate text-primary text-[18px]" translate="no">devices</span>
-                                        Cliente Móvil (Flutter)
-                                    </p>
-                                    <p class="text-on-surface-variant text-xs">Captura en terreno consumiendo los servicios backend, eliminando el uso de papel y mensajería informal.</p>
-                                </div>
-                                <div class="p-3.5 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                                    <p class="font-bold text-on-surface mb-1 flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined notranslate text-primary text-[18px]" translate="no">deployed_code</span>
-                                        Docker & CI/CD
-                                    </p>
-                                    <p class="text-on-surface-variant text-xs">Contenerización reproducible y automatización de despliegue continuo mediante GitHub Actions.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 pt-6 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-4">
-                        <div class="flex flex-wrap gap-2">
-                            {['FastAPI', 'Python', 'PostgreSQL', 'Flutter', 'Docker', 'CI/CD'].map((tech) => (
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant/30">{tech}</span>
-                            ))}
-                        </div>
-                        <a href="/casos/fiscalis" class="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
-                            Ver caso completo <span class="material-symbols-outlined notranslate text-[18px]" translate="no">arrow_forward</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Secondary Projects Column -->
-                <div class="lg:col-span-5 flex flex-col gap-6">
-                    <!-- Project 2: Viña Gran Hidalgo -->
-                    <div class="glass-card p-6 rounded-3xl border border-outline-variant/20 hover:border-primary/40 transition-all flex flex-col justify-between flex-1">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 font-bold">
-                                    Práctica Intermedia · Socio Comunitario
-                                </span>
-                                <span class="font-code-sm text-xs text-amber-400/90 font-medium bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20">Finalizado · Despliegue pendiente</span>
-                            </div>
-                            <h4 class="font-headline-md text-xl font-bold text-on-surface mb-2">
-                                Viña Gran Hidalgo: Modelado de Datos y ERP
-                            </h4>
-                            <p class="text-on-surface-variant font-body-md text-sm mb-4 leading-relaxed">
-                                Proyecto de 2 semestres para socio comunitario seleccionado por CFT San Agustín. Abarcó desde la recopilación de datos en terreno hasta el diseño y desarrollo del ERP/SGI (personal, faenas agrícolas y enoturismo) con modelo 3FN en PostgreSQL. Finalizado; vista previa interactiva disponible pronto.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                {['2 Semestres', 'CFT San Agustín', 'PostgreSQL 3FN', 'IEEE 830 / UML', 'Vinfor VGH'].map(t => (
-                                    <span class="font-code-sm text-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">{t}</span>
-                                ))}
-                            </div>
-                        </div>
-                        <a href="/casos/vina-gran-hidalgo-erp" class="text-sm font-bold text-primary flex items-center gap-1.5 hover:text-white transition-colors">
-                            Ver caso completo y documentación <span class="material-symbols-outlined notranslate text-[16px]" translate="no">arrow_forward</span>
-                        </a>
-                    </div>
-
-                    <!-- Project 3: Despliegues en Producción (JPVS & Del Valle) -->
-                    <div class="glass-card p-6 rounded-3xl border border-outline-variant/20 hover:border-primary/40 transition-all flex flex-col justify-between flex-1">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="font-code-sm text-xs px-2.5 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 font-bold">
-                                    Sistemas en Producción
-                                </span>
-                                <span class="font-code-sm text-xs text-on-surface-variant">Uptime 100%</span>
-                            </div>
-                            <h4 class="font-headline-md text-xl font-bold text-on-surface mb-2">
-                                Despliegue Real y CI/CD Continuo
-                            </h4>
-                            <p class="text-on-surface-variant font-body-md text-sm mb-4 leading-relaxed">
-                                Evidencia comprobable de plataformas desplegadas públicamente con Core Web Vitals en verde (95-100) y automatización CI/CD activa:
-                            </p>
-                            <div class="flex flex-col gap-2 mb-4 text-xs font-code-sm">
-                                <a href="https://jpvs.cl" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-surface-container hover:bg-surface-container-highest transition-colors text-on-surface">
-                                    <span class="flex items-center gap-1.5 text-primary">
-                                        <span class="material-symbols-outlined notranslate text-[16px]" translate="no">language</span>
-                                        jpvs.cl
-                                    </span>
-                                    <span class="text-on-surface-variant flex items-center gap-1">En producción <span class="material-symbols-outlined notranslate text-[14px]" translate="no">open_in_new</span></span>
-                                </a>
-                                <a href="https://delvalleconstrucciones.cl" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-lg bg-surface-container hover:bg-surface-container-highest transition-colors text-on-surface">
-                                    <span class="flex items-center gap-1.5 text-primary">
-                                        <span class="material-symbols-outlined notranslate text-[16px]" translate="no">language</span>
-                                        delvalleconstrucciones.cl
-                                    </span>
-                                    <span class="text-on-surface-variant flex items-center gap-1">En producción <span class="material-symbols-outlined notranslate text-[14px]" translate="no">open_in_new</span></span>
-                                </a>
-                            </div>
-                        </div>
-                        <a href="/casos" class="text-sm font-bold text-primary flex items-center gap-1.5 hover:text-white transition-colors">
-                            Ver todos los casos de estudio <span class="material-symbols-outlined notranslate text-[16px]" translate="no">arrow_forward</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <!-- Evidencia en 30 Segundos -->
+    <section id="quick-evidence" class="py-section-gap px-gutter border-b border-outline-variant/60 animate-on-scroll scroll-mt-20">
+      <div class="max-w-container-max mx-auto">
+        <div class="mb-10">
+          <h2 class="font-headline-md text-3xl text-on-surface font-bold mb-2">Evidencia en Proyectos Reales</h2>
+          <p class="font-body-lg text-on-surface-variant max-w-2xl">
+            Sistemas construidos para resolver problemas operativos concretos, no ejercicios aislados.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a href="/casos/fiscalis" class="glass-card p-7 rounded-2xl flex flex-col justify-between group transition-all">
+            <div>
+              <span class="font-code-sm text-xs text-primary font-semibold block mb-2">FastAPI · PostgreSQL · Flutter</span>
+              <h3 class="font-headline-md text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Fiscalis</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                Digitalización offline-first de fiscalización municipal. Redujo la captura de procedimientos de ~12 min a menos de 90 s.
+              </p>
+            </div>
+            <span class="text-sm font-semibold text-primary flex items-center gap-1">
+              Ver caso <span class="material-symbols-outlined notranslate text-[18px]" translate="no">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="/casos/agrocontrol-erp" class="glass-card p-7 rounded-2xl flex flex-col justify-between group transition-all">
+            <div>
+              <span class="font-code-sm text-xs text-primary font-semibold block mb-2">PHP 8.4 · PostgreSQL · Docker LAN</span>
+              <h3 class="font-headline-md text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">AgroControl ERP</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                ERP marca blanca para cosecha, cuadrillas y liquidaciones multiperíodo con tolerancia $0 y boletas QR HMAC-SHA256.
+              </p>
+            </div>
+            <span class="text-sm font-semibold text-primary flex items-center gap-1">
+              Ver caso <span class="material-symbols-outlined notranslate text-[18px]" translate="no">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="/casos/al-tiro-pos" class="glass-card p-7 rounded-2xl flex flex-col justify-between group transition-all">
+            <div>
+              <span class="font-code-sm text-xs text-primary font-semibold block mb-2">Next.js 14 · TypeScript · Prisma</span>
+              <h3 class="font-headline-md text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Al Tiro POS</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                Punto de venta operable 100% por teclado con aritmética exacta (`decimal.js`), Kardex ACID y suite Vitest + Playwright.
+              </p>
+            </div>
+            <span class="text-sm font-semibold text-primary flex items-center gap-1">
+              Ver caso <span class="material-symbols-outlined notranslate text-[18px]" translate="no">arrow_forward</span>
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Stack Tecnológico Estructurado -->
-    <section id="stack-hierarchy" class="py-section-gap px-gutter bg-surface-container-lowest animate-on-scroll border-b border-outline-variant/10 scroll-mt-28 md:scroll-mt-32">
-        <div class="max-w-container-max mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="font-code-sm text-code-sm text-primary uppercase tracking-widest mb-3 inline-block">Habilidades Técnicas Jerarquizadas</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Stack Tecnológico con Foco Backend</h2>
-                <p class="font-body-lg text-on-surface-variant text-lg leading-relaxed">
-                    Mi postulación y fortaleza principal es el <strong>Backend</strong>. Distingo claramente entre mis tecnologías core de trabajo diario, mis habilidades de infraestructura para entrega end-to-end y las herramientas complementarias que uso para integrar interfaces.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- 1. Core Stack: Backend -->
-                <div class="glass-card p-6 rounded-2xl border-2 border-primary/40 relative flex flex-col justify-between shadow-[0_0_25px_rgba(203,161,53,0.15)]">
-                    <div>
-                        <div class="inline-block px-2.5 py-1 rounded bg-primary/20 text-primary font-code-sm text-xs font-bold uppercase mb-4">
-                            Foco Core Principal
-                        </div>
-                        <h3 class="font-bold text-xl text-on-surface mb-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined notranslate text-primary" translate="no">dns</span>
-                            Backend & Bases de Datos
-                        </h3>
-                        <p class="text-xs text-on-surface-variant mb-4 font-body-md">
-                            Dominio principal de lógica, validación y persistencia de datos:
-                        </p>
-                        <ul class="space-y-2.5 text-on-surface-variant font-code-sm text-sm">
-                            <li class="flex items-center gap-2 text-on-surface font-semibold">• Python (FastAPI, AsyncIO)</li>
-                            <li>• Validación de Esquemas (Pydantic)</li>
-                            <li>• PostgreSQL, MySQL (SQL relacional)</li>
-                            <li>• Modelado Entidad-Relación (3FN)</li>
-                            <li>• Diseño de APIs RESTful y contratos</li>
-                            <li>• Autenticación (JWT, API Keys)</li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-outline-variant/20">
-                        <span class="font-code-sm text-xs text-primary font-semibold">Nivel: Principal de Postulación</span>
-                    </div>
-                </div>
-
-                <!-- 2. Infraestructura & DevOps -->
-                <div class="glass-card p-6 rounded-2xl border border-outline-variant/20 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="inline-block px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-code-sm text-xs font-bold uppercase mb-4">
-                            Perfil End-to-End
-                        </div>
-                        <h3 class="font-bold text-xl text-on-surface mb-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined notranslate text-primary" translate="no">cloud</span>
-                            Despliegue & Operaciones
-                        </h3>
-                        <p class="text-xs text-on-surface-variant mb-4 font-body-md">
-                            Capacidad para llevar el backend a producción sin bloqueos:
-                        </p>
-                        <ul class="space-y-2.5 text-on-surface-variant font-code-sm text-sm">
-                            <li>• Docker (Contenerización de servicios)</li>
-                            <li>• Git & GitHub Actions (CI/CD)</li>
-                            <li>• Linux / Bash (Gestión de servidores)</li>
-                            <li>• Cloudflare Pages / Workers</li>
-                            <li>• Despliegue en VPS & Hardening básico</li>
-                            <li>• Monitoreo de logs y endpoints</li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-outline-variant/20">
-                        <span class="font-code-sm text-xs text-on-surface-variant">Nivel: Operativo / Producción</span>
-                    </div>
-                </div>
-
-                <!-- 3. Frontend & Complementarios -->
-                <div class="glass-card p-6 rounded-2xl border border-outline-variant/20 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="inline-block px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-code-sm text-xs font-bold uppercase mb-4">
-                            Complementario
-                        </div>
-                        <h3 class="font-bold text-xl text-on-surface mb-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined notranslate text-primary" translate="no">web</span>
-                            Frontend & UI
-                        </h3>
-                        <p class="text-xs text-on-surface-variant mb-4 font-body-md">
-                            Herramientas para probar, integrar y consumir APIs:
-                        </p>
-                        <ul class="space-y-2.5 text-on-surface-variant font-code-sm text-sm">
-                            <li>• TypeScript & JavaScript moderno</li>
-                            <li>• Astro & componentes React</li>
-                            <li>• Tailwind CSS & Arquitectura CSS modular</li>
-                            <li>• Consumo de APIs REST (Fetch / Axios)</li>
-                            <li>• Optimización Core Web Vitals</li>
-                            <li>• Accesibilidad & Responsive Design</li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-outline-variant/20">
-                        <span class="font-code-sm text-xs text-on-surface-variant">Nivel: Soporte & Integración</span>
-                    </div>
-                </div>
-            </div>
+    <!-- Stack Tecnológico T-Shape -->
+    <section id="stack-hierarchy" class="bg-[#0b0b0f] text-white py-section-gap px-gutter animate-on-scroll scroll-mt-20">
+      <div class="max-w-container-max mx-auto">
+        <div class="mb-12 max-w-2xl">
+          <h2 class="font-headline-md text-3xl font-bold text-white mb-3">Stack T-Shape: Profundidad + Amplitud</h2>
+          <p class="font-body-lg text-white/75 leading-relaxed">
+            Mi ancla principal está en el backend, los datos y la operación de servidor; mi amplitud cubre frontend responsivo, automatización y control de calidad estricto.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Vertical T: Backend & Servidor -->
+          <div class="p-7 rounded-2xl bg-white/5 border border-[#a78bfa]/50">
+            <span class="font-code-sm text-xs text-[#a78bfa] uppercase tracking-wider font-semibold block mb-3">
+              Eje Vertical · Core
+            </span>
+            <h3 class="font-headline-md text-xl font-bold text-white mb-4">Backend, Datos & Servidor</h3>
+            <ul class="space-y-2.5 text-white/80 font-code-sm text-sm">
+              <li>· Python (FastAPI, Pydantic, pytest)</li>
+              <li>· TypeScript / Node.js & PHP 8.4</li>
+              <li>· PostgreSQL (3FN, ACID) & MySQL</li>
+              <li>· Docker & Docker Compose</li>
+              <li>· Linux, Bash & scripts .bat</li>
+              <li>· APIs REST, JWT, RBAC & HMAC</li>
+            </ul>
+          </div>
+
+          <!-- Horizontal T: Frontend -->
+          <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+            <span class="font-code-sm text-xs text-white/60 uppercase tracking-wider font-semibold block mb-3">
+              Eje Horizontal · Producto
+            </span>
+            <h3 class="font-headline-md text-xl font-bold text-white mb-4">Frontend & Interfaces</h3>
+            <ul class="space-y-2.5 text-white/80 font-code-sm text-sm">
+              <li>· JavaScript (ES6+) & TypeScript</li>
+              <li>· HTML5 semántico & CSS3 (BEM)</li>
+              <li>· Next.js, React & Astro</li>
+              <li>· Tailwind CSS & diseño responsivo</li>
+              <li>· Accesibilidad WCAG & Core Web Vitals</li>
+            </ul>
+          </div>
+
+          <!-- Horizontal T: Calidad & IA Responsable -->
+          <div class="p-7 rounded-2xl bg-white/5 border border-white/10">
+            <span class="font-code-sm text-xs text-white/60 uppercase tracking-wider font-semibold block mb-3">
+              Eje Horizontal · Rigor
+            </span>
+            <h3 class="font-headline-md text-xl font-bold text-white mb-4">Calidad, CI/CD & IA con Criterio</h3>
+            <ul class="space-y-2.5 text-white/80 font-code-sm text-sm">
+              <li>· SonarQube (Quality Gates & Seguridad)</li>
+              <li>· Apache JMeter (Pruebas de carga/SLA)</li>
+              <li>· Playwright E2E, Vitest & PHPUnit</li>
+              <li>· GitHub Actions (CI/CD)</li>
+              <li>· IA asistida bajo revisión humana: último filtro técnico, cero vibe coding</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Enfoque Profesional Demostrable (Sin clichés repetidos) -->
-    <section class="py-section-gap px-gutter bg-surface-container-low animate-on-scroll border-b border-outline-variant/10">
-        <div class="max-w-container-max mx-auto max-w-4xl">
-            <div class="text-center mb-12">
-                <span class="font-code-sm text-code-sm text-primary uppercase tracking-widest mb-3 inline-block">Criterio de Trabajo</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Cómo Trabajo en un Equipo de Ingeniería</h2>
-                <p class="font-body-lg text-on-surface-variant leading-relaxed">
-                    Más allá de las herramientas, estos son los principios prácticos que aplico en cada entrega:
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="glass-card p-6 rounded-2xl border border-outline-variant/20 hover:border-primary/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="material-symbols-outlined notranslate text-primary text-2xl" translate="no">architecture</span>
-                        <h3 class="font-bold text-lg text-on-surface">Análisis previo al código</h3>
-                    </div>
-                    <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                        Mi formación como Analista Programador me enseñó que el código es la última etapa. Antes de crear un endpoint, modelo los flujos de datos, defino las restricciones de negocio y normalizo la base de datos para evitar reescrituras costosas.
-                    </p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl border border-outline-variant/20 hover:border-primary/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="material-symbols-outlined notranslate text-primary text-2xl" translate="no">layers</span>
-                        <h3 class="font-bold text-lg text-on-surface">Arquitectura desacoplada en FastAPI</h3>
-                    </div>
-                    <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                        Estructuro mis aplicaciones separando routers, esquemas Pydantic de validación en frontera, servicios con lógica de negocio y persistencia en base de datos. Esto garantiza código testeable y mantenible por cualquier miembro del equipo.
-                    </p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl border border-outline-variant/20 hover:border-primary/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="material-symbols-outlined notranslate text-primary text-2xl" translate="no">rocket_launch</span>
-                        <h3 class="font-bold text-lg text-on-surface">Criterio de Producción & CI/CD</h3>
-                    </div>
-                    <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                        Una solución no termina en `localhost:8000`. Me aseguro de que el proyecto sea reproducible con Docker, se versionen las migraciones y cuente con pipelines de CI/CD para automatizar pruebas y despliegues sin fricción.
-                    </p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl border border-outline-variant/20 hover:border-primary/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="material-symbols-outlined notranslate text-primary text-2xl" translate="no">trending_up</span>
-                        <h3 class="font-bold text-lg text-on-surface">Velocidad de aprendizaje y autonomía</h3>
-                    </div>
-                    <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                        En dos años pasé de cero conocimientos técnicos a construir APIs asíncronas, modelar bases de datos y desplegar sistemas reales a producción. Estudio la documentación oficial, adopto buenas prácticas y aplico retroalimentación técnica de inmediato.
-                    </p>
-                </div>
-            </div>
+    <!-- Formación Formal & Profundización Continua -->
+    <section id="education" class="py-section-gap px-gutter border-b border-outline-variant/60 animate-on-scroll scroll-mt-20">
+      <div class="max-w-container-max mx-auto max-w-4xl">
+        <div class="mb-10">
+          <h2 class="font-headline-md text-3xl text-on-surface font-bold mb-2">Formación y Profundización Continua</h2>
+          <p class="font-body-lg text-on-surface-variant">
+            Base formal de Analista Programador complementada con especialización práctica continua.
+          </p>
         </div>
+
+        <div class="glass-card p-8 rounded-2xl mb-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-outline-variant/50">
+            <div>
+              <span class="font-code-sm text-xs text-primary font-semibold uppercase tracking-wider block mb-1">
+                Título Técnico de Nivel Superior
+              </span>
+              <h3 class="font-headline-md text-2xl font-bold text-on-surface">
+                Analista Programador
+              </h3>
+              <p class="text-on-surface-variant text-sm mt-1">
+                Centro de Formación Técnica San Agustín · Sede Cauquenes
+              </p>
+            </div>
+            <div class="md:text-right">
+              <span class="font-code-sm text-xs bg-surface-container text-on-surface px-3 py-1.5 rounded-lg inline-block">
+                2024 — 2026 · Título en Trámite
+              </span>
+              <span class="font-code-sm text-[11px] text-on-surface-variant block mt-1">
+                Certificado Oficial N° 056-2026
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <p class="font-semibold text-on-surface mb-1">Análisis de Sistemas</p>
+              <p class="text-on-surface-variant text-xs leading-relaxed">Levantamiento de requerimientos, UML y reglas de negocio.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-on-surface mb-1">Modelado Relacional</p>
+              <p class="text-on-surface-variant text-xs leading-relaxed">Diseño en 3FN (PostgreSQL / MySQL) e integridad referencial.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-on-surface mb-1">Arquitectura y Seguridad</p>
+              <p class="text-on-surface-variant text-xs leading-relaxed">Principios SOLID, RBAC y validación en frontera.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- En constante profundización -->
+        <div class="glass-card p-8 rounded-2xl">
+          <h3 class="font-headline-md text-lg font-bold text-on-surface mb-4">
+            En constante profundización (Udemy)
+          </h3>
+          <ul class="space-y-3 text-sm text-on-surface-variant">
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-outline-variant/40">
+              <a href="https://www.udemy.com/course/desarrollo-web-completo-con-html5-css3-js-php-y-mysql/" target="_blank" rel="noopener noreferrer" class="font-semibold text-on-surface hover:text-primary transition-colors">
+                Desarrollo Web Completo (HTML5, CSS3, Sass, Gulp, JS, PHP y MySQL)
+              </a>
+              <span class="font-code-sm text-xs text-primary shrink-0">Fundamentos Web</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-outline-variant/40">
+              <a href="https://www.udemy.com/course/curso-full-stack-nodejs-react-typescript-nestjs-nextjs" target="_blank" rel="noopener noreferrer" class="font-semibold text-on-surface hover:text-primary transition-colors">
+                Full-Stack Node.js, React, TypeScript, NestJS & Next.js
+              </a>
+              <span class="font-code-sm text-xs text-primary shrink-0">Ecosistema TS</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <a href="https://www.udemy.com/course/laravel-desde-los-fundamentos-hasta-crear-un-saas-con-ia" target="_blank" rel="noopener noreferrer" class="font-semibold text-on-surface hover:text-primary transition-colors">
+                Laravel: desde los fundamentos hasta crear un SaaS con IA
+              </a>
+              <span class="font-code-sm text-xs text-primary shrink-0">Arquitectura SaaS</span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- Formación Académica & Credenciales -->
-    <section id="education" class="py-section-gap px-gutter bg-surface-container-low animate-on-scroll border-b border-outline-variant/10 scroll-mt-28 md:scroll-mt-32">
-        <div class="max-w-container-max mx-auto max-w-4xl">
-            <div class="text-center mb-12">
-                <span class="font-code-sm text-code-sm text-primary uppercase tracking-widest mb-3 inline-block">Formación y Título</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Credenciales Académicas y Especialización</h2>
-                <p class="font-body-lg text-on-surface-variant leading-relaxed">
-                    Formación formal orientada al análisis sistémico, modelado relacional y desarrollo seguro de software:
-                </p>
-            </div>
-
-            <div class="glass-card p-8 md:p-10 rounded-3xl border border-primary/30 relative overflow-hidden shadow-[0_0_30px_rgba(203,161,53,0.12)]">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-outline-variant/20">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary font-code-sm text-xs font-bold uppercase mb-2">
-                            <span class="material-symbols-outlined text-[14px]" translate="no">verified</span>
-                            Título Técnico de Nivel Superior
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-on-surface">
-                            Analista Programador
-                        </h3>
-                        <p class="text-on-surface-variant text-base mt-1 flex items-center gap-1.5 font-body">
-                            <span class="material-symbols-outlined text-primary text-[18px]" translate="no">school</span>
-                            Centro de Formación Técnica San Agustín (Sede Cauquenes)
-                        </p>
-                    </div>
-                    <div class="text-left md:text-right">
-                        <span class="font-code-sm text-xs text-primary bg-surface-container-high px-3 py-1.5 rounded-lg border border-primary/20 block md:inline-block">
-                            2024 — 2026 · Egreso & Título en Trámite
-                        </span>
-                        <span class="text-[11px] text-on-surface-variant block mt-1 font-mono">
-                            Certificado Oficial N° 056-2026
-                        </span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2">
-                    <div class="p-4 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                        <div class="flex items-center gap-2 text-primary font-bold text-sm mb-1.5">
-                            <span class="material-symbols-outlined text-[18px]" translate="no">account_tree</span>
-                            Análisis de Sistemas
-                        </div>
-                        <p class="text-xs text-on-surface-variant leading-relaxed">
-                            Levantamiento formal de requerimientos, diagramación UML, diseño modular y modelado de reglas de negocio.
-                        </p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                        <div class="flex items-center gap-2 text-primary font-bold text-sm mb-1.5">
-                            <span class="material-symbols-outlined text-[18px]" translate="no">database</span>
-                            Modelado Relacional
-                        </div>
-                        <p class="text-xs text-on-surface-variant leading-relaxed">
-                            Diseño de bases de datos relacionales en 3FN (PostgreSQL / MySQL), integridad referencial y consultas optimizadas.
-                        </p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-surface-container-highest/60 border border-outline-variant/30">
-                        <div class="flex items-center gap-2 text-primary font-bold text-sm mb-1.5">
-                            <span class="material-symbols-outlined text-[18px]" translate="no">security</span>
-                            Arquitectura y Seguridad
-                        </div>
-                        <p class="text-xs text-on-surface-variant leading-relaxed">
-                            Principios SOLID, validación en frontera, control de acceso basado en roles (RBAC) y desarrollo defensivo.
-                        </p>
-                    </div>
-                </div>
-            </div>
+    <!-- CTA Final Directo -->
+    <section class="py-section-gap px-gutter animate-on-scroll">
+      <div class="max-w-container-max mx-auto max-w-2xl">
+        <h2 class="font-display-lg text-display-lg-mobile md:text-[36px] text-on-surface font-bold mb-4 leading-tight">
+          ¿Buscas un Full-Stack con base Backend sólida?
+        </h2>
+        <p class="text-on-surface-variant font-body-lg mb-8">
+          Disponible Full-Time, Part-Time o por proyecto, preferentemente remoto para Chile o el extranjero (Inglés B2).
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="mailto:pablovaldescontacto@gmail.com" class="bg-primary text-on-primary px-7 py-3.5 rounded-xl font-semibold hover:bg-secondary transition-colors inline-flex items-center gap-2">
+            <span class="material-symbols-outlined notranslate text-[20px]" translate="no">mail</span>
+            pablovaldescontacto@gmail.com
+          </a>
+          <a href="/cv-pablo-valdes.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors">
+            Descargar CV (PDF)
+          </a>
         </div>
+      </div>
     </section>
-
-    <!-- Recruiter Direct CTA Section -->
-    <section class="py-section-gap px-gutter bg-surface-container-lowest animate-on-scroll">
-        <div class="max-w-4xl mx-auto glass-card p-8 md:p-12 rounded-3xl border border-primary/40 text-center relative overflow-hidden shadow-[0_0_40px_rgba(203,161,53,0.2)]">
-            <div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
-            <div class="relative z-10">
-                <span class="material-symbols-outlined notranslate text-primary text-5xl mb-4" translate="no">handshake</span>
-                <h2 class="font-display-lg text-2xl md:text-4xl text-on-surface font-bold mb-4">
-                    ¿Buscas sumar un Backend Junior analítico a tu equipo?
-                </h2>
-                <p class="text-on-surface-variant font-body-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-                    Estoy disponible para incorporación inmediata en jornada completa (Full-Time), en modalidad remota para cualquier lugar de Chile o el extranjero, o híbrida/presencial en la Región del Maule.
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-4">
-                    <a href="mailto:pablovaldescontacto@gmail.com" class="bg-primary text-on-primary px-8 py-3.5 rounded-xl font-bold flex items-center gap-2 hover:bg-white hover:text-primary-container transition-all shadow-[0_0_20px_rgba(203,161,53,0.4)]">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">mail</span>
-                        Enviar Correo Directo
-                    </a>
-                    <a href="/cv-pablo-valdes.pdf" target="_blank" class="bg-surface-container-high border border-primary/40 text-primary px-6 py-3.5 rounded-xl font-bold hover:bg-primary hover:text-on-primary transition-all flex items-center gap-2">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">description</span>
-                        Descargar CV en PDF
-                    </a>
-                    <a href="https://www.linkedin.com/in/pablo-vald%C3%A9s-7a4445430/" target="_blank" rel="noopener noreferrer" class="bg-[#0077B5] text-white px-6 py-3.5 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all">
-                        <span class="material-symbols-outlined notranslate text-[20px]" translate="no">work</span>
-                        Conectar en LinkedIn
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
   </main>
-  
+
   <Footer />
 </Layout>

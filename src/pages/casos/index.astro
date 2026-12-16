@@ -10,9 +10,13 @@ const otherProjectIds = ['intelligent-agenda-automation', 'portafolio-web'];
 let mainCases = caseStudies.filter(study => !otherProjectIds.includes(study.id));
 let otherCases = caseStudies.filter(study => otherProjectIds.includes(study.id));
 
+const priority = ['fiscalis', 'agrocontrol-erp', 'al-tiro-pos', 'vina-gran-hidalgo-erp'];
 mainCases.sort((a, b) => {
-  if (a.id === 'fiscalis') return -1;
-  if (b.id === 'fiscalis') return 1;
+  const ia = priority.indexOf(a.id);
+  const ib = priority.indexOf(b.id);
+  if (ia !== -1 && ib !== -1) return ia - ib;
+  if (ia !== -1) return -1;
+  if (ib !== -1) return 1;
   return 0;
 });
 ---
@@ -20,7 +24,7 @@ mainCases.sort((a, b) => {
 <Layout title="Casos de Estudio | Pablo Valdés" description="Explora casos de estudio y proyectos de software reales desarrollados por Pablo Valdés. Análisis de problemas, arquitectura e implementación.">
   <Header />
   
-  <main class="pt-24 md:pt-28">
+  <main id="main" class="pt-20 md:pt-24">
     <!-- Header Section -->
     <section class="py-section-gap px-gutter max-w-container-max mx-auto relative overflow-hidden animate-on-scroll">
       <div class="relative z-10 text-center space-y-4">

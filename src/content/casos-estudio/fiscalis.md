@@ -33,9 +33,6 @@ Diseñé e implementé una solución integrada *offline-first* compuesta por una
   - **Evidencia fotográfica en el dispositivo:** Captura, compresión y estampado de metadatos antes de la transmisión.
   - **Cola local de sincronización:** Persistencia local instantánea para operar sin interrupciones incluso en sectores rurales sin cobertura celular, sincronizando automáticamente al reconectar con el servidor.
 
-## Demostración Interactiva en Vivo
-En la parte superior de este caso de estudio se encuentra el **Showcase Interactivo en Canvas**, renderizado con aceleración por hardware (PixiJS WebGL y Canvas 2D), donde es posible explorar el video de la operativa real (con audio removido para visualización silenciosa y óptima), así como el desglose pantalla a pantalla del flujo de fiscalización.
-
 ## Estado Actual y Proyección
 Actualmente el proyecto es un **MVP en fase de pruebas operativas**. Las pruebas técnicas iniciales han verificado:
 - **Reducción del tiempo de captura:** De ~12 minutos por procedimiento tradicional a menos de 90 segundos con el cliente móvil.

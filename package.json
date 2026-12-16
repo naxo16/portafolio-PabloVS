@@ -1,5 +1,5 @@
 {
-  "name": "renkaidev-web",
+  "name": "naxoresuelve-portfolio",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -14,16 +14,9 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@floating-ui/dom": "^1.8.0",
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^7.3.8",
-    "canvas-confetti": "^1.9.4",
-    "gsap": "^3.15.0",
-    "pixi.js": "^8.22.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.1"
-  },
-  "devDependencies": {
-    "@types/canvas-confetti": "^1.9.0"
   }
 }

@@ -37,7 +37,7 @@ If information is unknown, explicitly indicate that instead of guessing.
 
 ---
 
-# RenkaiDev Engineering Philosophy
+# naxo16 Engineering Philosophy
 
 Projects begin by understanding the business, not by writing code.
 

@@ -2,193 +2,332 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CasesCarousel from '../components/CasesCarousel.astro';
-import ContactForm from '../components/ContactForm.astro';
-import FiscalisCinematicAnnouncement from '../components/FiscalisCinematicAnnouncement.astro';
+import { getCollection } from 'astro:content';
+
+const allCases = await getCollection('casos-estudio');
+const priorityOrder = ['fiscalis', 'agrocontrol-erp', 'al-tiro-pos'];
+const featuredCases = priorityOrder
+  .map((id) => allCases.find((c) => c.id === id))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const caseHighlights: Record<string, { metric: string; icon: string }> = {
+  'fiscalis': { metric: 'Captura < 90 s · Offline-First', icon: 'verified_user' },
+  'agrocontrol-erp': { metric: 'Tolerancia $0 · LAN Multi-PC', icon: 'agriculture' },
+  'al-tiro-pos': { metric: 'Checkout 100% teclado · ACID', icon: 'point_of_sale' },
+};
 ---
 
-<Layout title="Desarrollador Backend Junior | Portafolio Web" description="Portafolio oficial de Pablo Valdés. Desarrollador Backend Junior (Python, FastAPI, PostgreSQL) y Analista Programador con enfoque analítico en arquitectura y resolución de problemas.">
+<Layout
+  title="Pablo Valdés | TNS Analista Programador & Full-Stack Developer"
+  description="Landing page oficial de Pablo Valdés. TNS Analista Programador y Full-Stack Developer versátil: desde el contacto con el cliente y levantamiento hasta la puesta en marcha en producción."
+>
   <Header />
-  
-  <main class="pt-24 md:pt-28">
-    <!-- Hero Section -->
-    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden px-gutter animate-on-scroll scroll-mt-28 md:scroll-mt-32">
-        <div class="absolute inset-0 z-0"></div>
-        <div class="relative z-10 max-w-4xl text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary mb-8 animate-pulse shadow-[0_0_15px_rgba(203,161,53,0.25)]">
-                <span class="material-symbols-outlined notranslate text-[14px]" translate="no">code</span>
-                <span class="font-code-sm text-code-sm uppercase tracking-wider">Desarrollador Backend Junior | Portafolio Web</span>
-            </div>
-            
-            <h1 class="font-display-lg text-display-lg-mobile md:text-[56px] text-on-surface mb-6 leading-tight drop-shadow-[0_0_30px_rgba(203,161,53,0.2)]">
-                Desarrollador Backend construyendo <br/> <span class="text-primary hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_15px_var(--color-primary)]">software con propósito</span>
-            </h1>
-            
-            <p class="font-body-lg text-[20px] text-on-surface-variant mb-12 max-w-3xl mx-auto leading-relaxed">
-                Especializado en Python, FastAPI y PostgreSQL. Resuelvo problemas de lógica, persistencia y arquitectura limpia con un enfoque analítico riguroso. En búsqueda activa de mi primer empleo formal en desarrollo de software.
-            </p>
-            
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <!-- Primary CTA: Casos -->
-                <a href="/casos" class="w-full sm:w-auto bg-primary text-on-primary px-7 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 group transition-all duration-300 hover:shadow-[0_0_30px_rgba(203,161,53,0.5)] hover:bg-white hover:text-primary-container">
-                    Ver casos de estudio
-                    <span class="material-symbols-outlined notranslate group-hover:translate-x-1 transition-transform" translate="no">arrow_forward</span>
-                </a>
-                <!-- CTA 1: Descargar CV -->
-                <a href="/cv-pablo-valdes.pdf" target="_blank" class="w-full sm:w-auto bg-surface-container-high border border-primary/40 text-primary px-6 py-3.5 rounded-xl font-bold hover:bg-primary hover:text-on-primary hover:shadow-[0_0_20px_rgba(203,161,53,0.4)] transition-all flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined notranslate text-[20px]" translate="no">description</span>
-                    Descargar CV
-                </a>
-                <!-- CTA 2: Enviar Correo -->
-                <a href="mailto:pablovaldescontacto@gmail.com" class="w-full sm:w-auto border border-outline-variant text-on-surface px-6 py-3.5 rounded-xl font-bold hover:bg-surface-variant hover:border-primary/50 hover:shadow-[0_0_15px_rgba(203,161,53,0.25)] transition-all flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined notranslate text-[20px]" translate="no">mail</span>
-                    Enviar Correo
-                </a>
-                <!-- Secondary CTA: Perfil -->
-                <a href="/career" class="w-full sm:w-auto text-on-surface-variant hover:text-primary px-5 py-3.5 rounded-xl font-medium transition-all flex items-center justify-center gap-1.5">
-                    <span class="material-symbols-outlined notranslate text-[20px]" translate="no">badge</span>
-                    Perfil Profesional
-                </a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Fiscalis Cinematic Announcement & Pop-Up Teaser -->
-    <FiscalisCinematicAnnouncement />
+  <main id="main" class="pt-16">
+    <!-- Hero Landing: Split Asimétrico -->
+    <section id="hero" class="py-16 md:py-24 px-gutter max-w-container-max mx-auto animate-on-scroll scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <p class="font-code-sm text-primary uppercase tracking-wider font-semibold mb-4">
+            TNS Analista Programador · Full-Stack (T-Shape · Foco Backend)
+          </p>
 
-    <!-- Portfolio Highlights / Rutas del Portafolio -->
-    <section id="stack" class="py-12 px-gutter max-w-container-max mx-auto animate-on-scroll scroll-mt-28 md:scroll-mt-32">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Path 1: Proyectos -->
-            <a href="/casos" class="glass-card p-8 rounded-2xl flex flex-col items-center text-center group hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(203,161,53,0.2)] relative overflow-hidden">
-                <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <span class="material-symbols-outlined notranslate text-[48px] text-primary mb-4" translate="no">terminal</span>
-                <h2 class="font-headline-md text-2xl text-on-surface mb-3 group-hover:text-primary transition-colors">Casos de Estudio & Proyectos Reales</h2>
-                <p class="text-on-surface-variant font-body-md mb-6">Soluciones desarrolladas de punta a punta, analizando el contexto, arquitectura y resultado técnico.</p>
-                <span class="font-bold text-primary flex items-center gap-2 mt-auto">Explorar proyectos <span class="material-symbols-outlined notranslate" translate="no">arrow_forward</span></span>
+          <h1 class="font-display-lg text-display-lg-mobile md:text-[52px] text-on-surface mb-6 leading-[1.06] tracking-[-0.025em]">
+            Del contacto con el cliente a la <span class="text-primary">puesta en marcha</span> del producto.
+          </h1>
+
+          <p class="font-body-lg text-on-surface-variant mb-8 max-w-xl leading-relaxed">
+            No me limito solo a escribir código: como Analista Programador abarco el ciclo completo —levantamiento de requerimientos, modelado PostgreSQL, desarrollo Backend y Frontend responsivo, QA automatizado y despliegue en servidor.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#proyectos" class="bg-primary text-on-primary px-7 py-3.5 rounded-xl font-semibold inline-flex items-center gap-2 hover:bg-secondary transition-colors group">
+              Explorar proyectos
+              <span class="material-symbols-outlined notranslate text-[20px] group-hover:translate-y-0.5 transition-transform" translate="no">arrow_downward</span>
             </a>
-
-            <!-- Path 2: Perfil Profesional -->
-            <a href="/career" class="glass-card p-8 rounded-2xl flex flex-col items-center text-center group hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(203,161,53,0.2)] relative overflow-hidden">
-                <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <span class="material-symbols-outlined notranslate text-[48px] text-primary mb-4" translate="no">badge</span>
-                <h2 class="font-headline-md text-2xl text-on-surface mb-3 group-hover:text-primary transition-colors">Perfil Profesional & Fact Sheet</h2>
-                <p class="text-on-surface-variant font-body-md mb-6">Stack técnico (Python, FastAPI, SQL), formación académica y experiencia práctica demostrable.</p>
-                <span class="font-bold text-primary flex items-center gap-2 mt-auto">Ver perfil profesional <span class="material-symbols-outlined notranslate" translate="no">arrow_forward</span></span>
+            <a href="#contact" class="bg-white border border-outline-variant text-on-surface px-6 py-3.5 rounded-xl font-semibold hover:border-on-surface transition-colors">
+              Contactar ahora
             </a>
+          </div>
         </div>
+
+        <!-- Tarjeta visual en 30% Negro -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#0b0b0f] text-white rounded-2xl p-6 md:p-7 border border-white/10 shadow-xl">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#a78bfa]"></span>
+                <span class="font-code-sm text-xs text-white/70">perfil-t-shape.yml</span>
+              </div>
+              <span class="font-code-sm text-[11px] px-2.5 py-0.5 rounded-full bg-[#6d28d9]/30 text-[#ddd6fe]">
+                Disponible
+              </span>
+            </div>
+
+            <div class="space-y-4 font-code-sm text-xs md:text-[13px]">
+              <div>
+                <p class="text-white/50 mb-1">rol_integral:</p>
+                <p class="text-white font-semibold">Cliente → Análisis → Código → Servidor</p>
+              </div>
+              <div>
+                <p class="text-white/50 mb-1">core_backend:</p>
+                <p class="text-white font-semibold">Python · FastAPI · PostgreSQL 3FN · Docker · Bash</p>
+              </div>
+              <div>
+                <p class="text-white/50 mb-1">frontend_ui:</p>
+                <p class="text-white font-semibold">TypeScript · JavaScript · HTML5 · CSS3 · Next.js · Astro</p>
+              </div>
+              <div>
+                <p class="text-white/50 mb-1">quality_gate:</p>
+                <p class="text-[#a78bfa] font-semibold">SonarQube · JMeter · Playwright · GitHub Actions</p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+              <span>Inglés B2 · Preferencia Remoto</span>
+              <span class="font-code-sm text-[#a78bfa]">Zero vibe coding</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Value Proposition -->
-    <section id="metricas" class="py-section-gap px-gutter max-w-container-max mx-auto scroll-mt-28 md:scroll-mt-32">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-            <div class="md:col-span-8 glass-card p-10 rounded-2xl relative overflow-hidden group hover:border-primary/30 transition-all duration-500 hover:shadow-[0_0_30px_rgba(203,161,53,0.2)]">
-                <div class="relative z-10">
-                    <span class="font-label-caps text-label-caps text-primary mb-4 block uppercase tracking-widest">Filosofía de Trabajo</span>
-                    <h2 class="font-headline-md text-headline-md text-on-surface mb-6 max-w-lg leading-tight group-hover:drop-shadow-[0_0_8px_rgba(203,161,53,0.3)] transition-all">Más allá de la tecnología: Resolviendo la raíz del problema</h2>
-                    <p class="text-on-surface-variant font-body-lg max-w-2xl mb-8 leading-relaxed">
-                        Entender el contexto es fundamental. Cada solución tecnológica que implemento está diseñada tras un análisis exhaustivo de tu necesidad real. No busco aplicar parches temporales, sino construir puentes sólidos que conecten la problemática actual con una solución sostenible, humana y eficiente.
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-lg border border-outline-variant/30 hover:border-primary/50 transition-colors">
-                            <span class="material-symbols-outlined notranslate text-primary" translate="no">psychology</span>
-                            <span class="font-code-sm text-code-sm">Análisis Profundo</span>
-                        </div>
-                        <div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-lg border border-outline-variant/30 hover:border-primary/50 transition-colors">
-                            <span class="material-symbols-outlined notranslate text-primary" translate="no">nature</span>
-                            <span class="font-code-sm text-code-sm">Tecnología Consciente</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity duration-700">
-                    <span class="material-symbols-outlined notranslate text-[320px] text-primary absolute -right-10 -top-10" translate="no" style="font-variation-settings: 'FILL' 1;">water_drop</span>
-                </div>
-            </div>
-            
-            <div class="md:col-span-4 bg-primary-container p-10 rounded-2xl flex flex-col justify-between text-on-primary-container border border-primary hover:shadow-[0_0_40px_rgba(184,45,70,0.4)] transition-all duration-500 group">
-                <div>
-                    <span class="material-symbols-outlined notranslate text-[48px] mb-6 group-hover:scale-110 transition-transform duration-300" translate="no">balance</span>
-                    <h3 class="font-headline-md text-headline-md font-bold mb-4">Equilibrio Técnico</h3>
-                    <p class="font-body-md opacity-90 leading-relaxed">
-                        Creo fielmente en que la naturaleza y la tecnología pueden convivir y potenciarse. Mis arquitecturas buscan ser lo más eficientes posibles, consumiendo solo los recursos necesarios.
-                    </p>
-                </div>
-                <a class="mt-8 font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform" href="/metodologia">
-                    Conoce mi metodología <span class="material-symbols-outlined notranslate" translate="no">arrow_right_alt</span>
-                </a>
-            </div>
+    <!-- Barra de prueba técnica -->
+    <section class="border-y border-outline-variant/60 bg-surface-container-low py-5 px-gutter">
+      <div class="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+        <div>
+          <p class="font-headline-md text-xl font-bold text-on-surface">End-to-End</p>
+          <p class="text-xs text-on-surface-variant">De la entrevista al despliegue</p>
         </div>
+        <div>
+          <p class="font-headline-md text-xl font-bold text-on-surface">100 / 100</p>
+          <p class="text-xs text-on-surface-variant">Lighthouse Performance & A11y</p>
+        </div>
+        <div>
+          <p class="font-headline-md text-xl font-bold text-on-surface">3FN & Docker</p>
+          <p class="text-xs text-on-surface-variant">Datos íntegros y reproducibles</p>
+        </div>
+        <div>
+          <p class="font-headline-md text-xl font-bold text-on-surface">Inglés B2</p>
+          <p class="text-xs text-on-surface-variant">Remoto Chile y Global</p>
+        </div>
+      </div>
     </section>
 
-    <!-- The Importance of Case Studies -->
-    <section class="py-section-gap bg-surface-container-lowest/50 animate-on-scroll relative">
-        <!-- Decoración sutil -->
-        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-32 h-32 bg-primary/20 blur-[100px] rounded-full"></div>
-
-        <div class="max-w-container-max mx-auto px-gutter">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 relative z-10">
-                <div class="max-w-2xl">
-                    <h2 class="font-display-lg text-display-lg-mobile md:text-headline-md text-on-surface mb-4">El valor de la Experiencia</h2>
-                    <p class="text-on-surface-variant font-body-lg">
-                        La mejor forma de demostrar mi compromiso con la solución de problemas es mostrarte cómo he abordado los retos del pasado. Cada caso de estudio es un viaje desde la problemática hasta la implementación tecnológica.
-                    </p>
-                </div>
-                <a href="/casos" class="text-primary font-bold flex items-center gap-2 group hover:drop-shadow-[0_0_8px_rgba(203,161,53,0.8)] transition-all">
-                    Explorar el historial <span class="material-symbols-outlined notranslate group-hover:translate-x-1 transition-transform" translate="no">trending_flat</span>
-                </a>
-            </div>
-            
-                <div class="col-span-full w-full relative z-10">
-                    <CasesCarousel />
-                </div>
+    <!-- Showcase de Proyectos -->
+    <section id="proyectos" class="py-section-gap px-gutter max-w-container-max mx-auto animate-on-scroll scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <h2 class="font-headline-md text-3xl md:text-4xl text-on-surface font-bold mb-2">
+            Casos de Estudio Destacados
+          </h2>
+          <p class="text-on-surface-variant font-body-lg max-w-xl">
+            Tres sistemas reales construidos desde la problemática operativa hasta su verificación en producción.
+          </p>
         </div>
+        <a href="/casos" class="text-primary font-semibold inline-flex items-center gap-1.5 hover:text-secondary transition-colors shrink-0">
+          Ver los {allCases.length} proyectos
+          <span class="material-symbols-outlined notranslate text-[20px]" translate="no">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredCases.map((study) => {
+          const highlight = caseHighlights[study.id] ?? { metric: study.data.status, icon: 'terminal' };
+          return (
+            <a href={`/casos/${study.id}`} class="group block h-full">
+              <article class="glass-card rounded-2xl p-7 flex flex-col h-full transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined notranslate text-[22px]" translate="no">{highlight.icon}</span>
+                  </div>
+                  <span class="font-code-sm text-xs text-on-surface-variant">{study.data.year}</span>
+                </div>
+
+                <h3 class="font-headline-md text-2xl text-on-surface font-bold mb-2 group-hover:text-primary transition-colors">
+                  {study.data.title}
+                </h3>
+
+                <p class="font-code-sm text-xs text-primary font-semibold mb-4">
+                  {highlight.metric}
+                </p>
+
+                <p class="text-on-surface-variant font-body-md text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                  {study.data.description}
+                </p>
+
+                <div class="pt-4 border-t border-outline-variant/50 flex items-center justify-between text-sm font-semibold text-on-surface group-hover:text-primary transition-colors mt-auto">
+                  <span>Explorar caso</span>
+                  <span class="material-symbols-outlined notranslate text-[18px] group-hover:translate-x-1 transition-transform" translate="no">arrow_forward</span>
+                </div>
+              </article>
+            </a>
+          );
+        })}
+      </div>
     </section>
 
-    <!-- Section 3 & 4: Contact Details & Form -->
-    <section class="py-section-gap px-gutter animate-on-scroll bg-surface-container-lowest/50" id="contact">
-        <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter">
-            <!-- Contact Details -->
-            <div class="flex flex-col justify-between py-8">
-                <div>
-                    <h2 class="font-display-lg text-display-lg-mobile md:text-[40px] mb-6 leading-tight">¿Tienes una vacante o reto técnico?<br/><span class="text-primary">Conversemos.</span></h2>
-                    <p class="text-on-surface-variant text-body-lg mb-12 max-w-md">Si buscas sumar un Desarrollador Backend Junior analítico a tu equipo o te interesa consultar sobre mis proyectos, estoy a un mensaje de distancia.</p>
-                    
-                    <div class="space-y-6">
-                        <a class="flex items-center gap-6 p-6 glass-card rounded-2xl group hover:border-primary/50 hover:bg-surface-container-low transition-all" href="mailto:pablovaldescontacto@gmail.com">
-                            <div class="w-14 h-14 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined notranslate text-[28px]" translate="no">mail</span>
-                            </div>
-                            <div>
-                                <p class="font-code-sm text-[12px] text-on-surface-variant uppercase">Email Directo</p>
-                                <p class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">pablovaldescontacto@gmail.com</p>
-                            </div>
-                        </a>
-                        <a class="flex items-center gap-6 p-6 glass-card rounded-2xl group hover:border-primary/50 hover:bg-surface-container-low transition-all" href="https://github.com/naxo16" target="_blank" rel="noopener noreferrer">
-                            <div class="w-14 h-14 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined notranslate text-[28px]" translate="no">code</span>
-                            </div>
-                            <div>
-                                <p class="font-code-sm text-[12px] text-on-surface-variant uppercase">GitHub Profile</p>
-                                <p class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">github.com/naxo16</p>
-                            </div>
-                        </a>
-                        <a class="flex items-center gap-6 p-6 glass-card rounded-2xl group hover:border-primary/50 hover:bg-surface-container-low transition-all" href="https://www.linkedin.com/in/pablo-vald%C3%A9s-7a4445430/" target="_blank" rel="noopener noreferrer">
-                            <div class="w-14 h-14 bg-surface-container-high rounded-xl flex items-center justify-center text-[#0077B5] group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined notranslate text-[28px]" translate="no">work</span>
-                            </div>
-                            <div>
-                                <p class="font-code-sm text-[12px] text-on-surface-variant uppercase">LinkedIn Profile</p>
-                                <p class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">in/pablo-valdés</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <ContactForm />
+    <!-- Metodología integrada (Bloque 30% Negro): Ciclo completo Analista Programador -->
+    <section id="enfoque" class="bg-[#0b0b0f] text-white py-section-gap px-gutter animate-on-scroll scroll-mt-20">
+      <div class="max-w-container-max mx-auto">
+        <div class="max-w-2xl mb-12">
+          <h2 class="font-headline-md text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+            Versatilidad de principio a fin: más allá de solo picar código.
+          </h2>
+          <p class="text-white/75 font-body-lg leading-relaxed">
+            Mi formación como <strong class="text-white">TNS Analista Programador</strong> me prepara para hablar con el cliente, traducir necesidades del negocio a arquitectura técnica y dejar el producto funcionando en producción.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <span class="font-code-sm text-xs text-[#a78bfa] font-semibold block mb-2">01 · Negocio</span>
+            <h3 class="font-headline-md text-lg font-bold text-white mb-2">Contacto y Levantamiento</h3>
+            <p class="text-white/70 text-sm leading-relaxed">Entrevistas con el cliente, detección de cuellos de botella reales y definición clara de alcance.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <span class="font-code-sm text-xs text-[#a78bfa] font-semibold block mb-2">02 · Arquitectura</span>
+            <h3 class="font-headline-md text-lg font-bold text-white mb-2">Modelado y Contratos</h3>
+            <p class="text-white/70 text-sm leading-relaxed">Diseño relacional en PostgreSQL (3FN), reglas de negocio, seguridad RBAC y contratos de API.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <span class="font-code-sm text-xs text-[#a78bfa] font-semibold block mb-2">03 · Construcción</span>
+            <h3 class="font-headline-md text-lg font-bold text-white mb-2">Full-Stack y Servidor</h3>
+            <p class="text-white/70 text-sm leading-relaxed">Backend en Python/TS/PHP, interfaces responsivas (HTML5/CSS3/Next.js) y scripting en Bash/Bat.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <span class="font-code-sm text-xs text-[#a78bfa] font-semibold block mb-2">04 · Entrega</span>
+            <h3 class="font-headline-md text-lg font-bold text-white mb-2">QA y Puesta en Marcha</h3>
+            <p class="text-white/70 text-sm leading-relaxed">Docker, GitHub Actions, SonarQube, JMeter y Playwright. Uso IA como apoyo, pero yo soy el último filtro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perfil T-Shape & Formación integrado en la misma Landing -->
+    <section id="perfil" class="py-section-gap px-gutter max-w-container-max mx-auto border-b border-outline-variant/60 animate-on-scroll scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <h2 class="font-headline-md text-3xl text-on-surface font-bold mb-3">Perfil T-Shape y Formación</h2>
+          <p class="text-on-surface-variant font-body-lg leading-relaxed mb-6">
+            Ancla profunda en Backend y servidores, con amplitud en Frontend, QA y automatización para aportar en cualquier etapa del producto.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-2.5 text-sm mb-6">
+            <p><strong class="text-on-surface">Título:</strong> <span class="text-on-surface-variant">TNS Analista Programador · CFT San Agustín (Cert. N° 056-2026)</span></p>
+            <p><strong class="text-on-surface">Idioma:</strong> <span class="text-on-surface-variant">Inglés B2 (equipos y documentación internacional)</span></p>
+            <p><strong class="text-on-surface">Modalidad:</strong> <span class="text-on-surface-variant">Full-Time, Part-Time o por proyecto · Preferencia Remoto (Chile/Global)</span></p>
+          </div>
+
+          <a href="/cv-pablo-valdes.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-primary font-semibold hover:text-secondary transition-colors">
+            <span class="material-symbols-outlined notranslate text-[20px]" translate="no">description</span>
+            Descargar CV completo en PDF
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card p-6 rounded-2xl">
+              <p class="font-code-sm text-xs text-primary font-semibold uppercase mb-2">Core Backend & Servidor</p>
+              <p class="text-sm text-on-surface-variant leading-relaxed">
+                Python (FastAPI, Pydantic, pytest), TypeScript / Node.js, PHP 8.4, PostgreSQL (3FN, ACID), MySQL, Docker, Linux, Bash y Bat.
+              </p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+              <p class="font-code-sm text-xs text-primary font-semibold uppercase mb-2">Frontend, QA & CI/CD</p>
+              <p class="text-sm text-on-surface-variant leading-relaxed">
+                JavaScript, HTML5, CSS3 (BEM), Next.js, Astro, Tailwind CSS, SonarQube, Apache JMeter, Playwright, Vitest y GitHub Actions.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl">
+            <p class="font-code-sm text-xs text-primary font-semibold uppercase mb-3">En constante profundización (Udemy)</p>
+            <ul class="space-y-2 text-sm text-on-surface-variant">
+              <li>
+                · <a href="https://www.udemy.com/course/desarrollo-web-completo-con-html5-css3-js-php-y-mysql/" target="_blank" rel="noopener noreferrer" class="font-medium text-on-surface hover:text-primary transition-colors">Desarrollo Web Completo (HTML5, CSS3, Sass, Gulp, JS, PHP y MySQL)</a>
+              </li>
+              <li>
+                · <a href="https://www.udemy.com/course/curso-full-stack-nodejs-react-typescript-nestjs-nextjs" target="_blank" rel="noopener noreferrer" class="font-medium text-on-surface hover:text-primary transition-colors">Full-Stack Node.js, React, TypeScript, NestJS & Next.js</a>
+              </li>
+              <li>
+                · <a href="https://www.udemy.com/course/laravel-desde-los-fundamentos-hasta-crear-un-saas-con-ia" target="_blank" rel="noopener noreferrer" class="font-medium text-on-surface hover:text-primary transition-colors">Laravel: desde los fundamentos hasta crear un SaaS con IA</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Contacto antes del Footer -->
+    <section class="py-section-gap px-gutter bg-surface-container-low animate-on-scroll scroll-mt-20" id="contact">
+      <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <h2 class="font-display-lg text-display-lg-mobile md:text-[38px] text-on-surface font-bold mb-4 leading-tight">
+            ¿Conversamos sobre tu equipo o proyecto?
+          </h2>
+          <p class="text-on-surface-variant font-body-lg mb-8 leading-relaxed">
+            Disponible para incorporación Full-Time, Part-Time o por proyecto, preferentemente en modalidad remota (Chile o global).
+          </p>
+
+          <div class="space-y-3 text-sm">
+            <a href="mailto:pablovaldescontacto@gmail.com" class="flex items-center gap-3 font-semibold text-on-surface hover:text-primary transition-colors">
+              <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">mail</span>
+              pablovaldescontacto@gmail.com
+            </a>
+            <a href="https://github.com/naxo16" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 font-semibold text-on-surface-variant hover:text-primary transition-colors">
+              <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">code</span>
+              github.com/naxo16
+            </a>
+            <a href="https://www.linkedin.com/in/pablo-vald%C3%A9s-7a4445430/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 font-semibold text-on-surface-variant hover:text-primary transition-colors">
+              <span class="material-symbols-outlined notranslate text-primary text-[20px]" translate="no">work</span>
+              linkedin.com/in/pablo-valdés
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card p-8 md:p-10 rounded-2xl">
+          <h3 class="font-headline-md text-xl font-bold text-on-surface mb-6">Envíame un mensaje</h3>
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block font-code-sm text-xs uppercase text-on-surface-variant mb-2" for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" required class="w-full bg-surface-container-low border border-outline-variant text-on-surface rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Tu nombre" type="text" />
+              </div>
+              <div>
+                <label class="block font-code-sm text-xs uppercase text-on-surface-variant mb-2" for="email">Email</label>
+                <input id="email" name="email" required class="w-full bg-surface-container-low border border-outline-variant text-on-surface rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="correo@empresa.com" type="email" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-code-sm text-xs uppercase text-on-surface-variant mb-2" for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" required minlength="10" rows="4" class="w-full resize-none bg-surface-container-low border border-outline-variant text-on-surface rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Cuéntame sobre la vacante, equipo o proyecto..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-primary text-on-primary font-semibold py-3.5 rounded-xl hover:bg-secondary transition-colors flex items-center justify-center gap-2">
+              Enviar mensaje
+              <span class="material-symbols-outlined notranslate text-[20px]" translate="no">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
-  
+
   <Footer />
 </Layout>
+
+<script>
+  const form = document.getElementById('contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = (document.getElementById('nombre') as HTMLInputElement).value;
+    const email = (document.getElementById('email') as HTMLInputElement).value;
+    const mensaje = (document.getElementById('mensaje') as HTMLTextAreaElement).value;
+    const subject = encodeURIComponent(`Contacto desde portafolio — ${nombre}`);
+    const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\nMensaje:\n${mensaje}`);
+    window.location.href = `mailto:pablovaldescontacto@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>

@@ -123,6 +123,6 @@ Antes de dar cualquier funcionalidad por concluida, se deben ejecutar y aprobar 
 
 ## 5. Mantenimiento del Contexto del Proyecto
 
-- **Archivo Central:** [`CONTEXTO_PROYECTO.md`](file:///C:/Users/Seiketsu_Yamigiri/Downloads/stitch_professional_ti_services_hub/renkaidev-web/CONTEXTO_PROYECTO.md).
+- **Archivo Central:** [`CONTEXTO_PROYECTO.md`](file:///C:/Users/Seiketsu_Yamigiri/Downloads/stitch_professional_ti_services_hub/naxoresuelve-portfolio/CONTEXTO_PROYECTO.md).
 - **Regla Inmutable:** Cada vez que se implemente una nueva característica, se corrija un bug relevante o se tome una decisión arquitectónica, el historial de decisiones técnicas en `CONTEXTO_PROYECTO.md` debe actualizarse inmediatamente.
 - **Consistencia:** Mantener sincronizada la documentación con el código en producción para permitir que cualquier sesión de IA futura continúe el trabajo con máxima agilidad, precisión y sin fricción.

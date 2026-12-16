@@ -1,7 +1,5 @@
 ---
 import '../styles/global.css';
-import CyberBackground from '../components/CyberBackground.astro';
-import CustomCursor from '../components/CustomCursor.astro';
 import Accessibility from '../components/Accessibility.astro';
 
 interface Props {
@@ -22,7 +20,7 @@ const ogImageUrl = new URL(image, Astro.site || Astro.url);
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -104,10 +102,8 @@ const ogImageUrl = new URL(image, Astro.site || Astro.url);
       </style>
     </noscript>
   </head>
-  <body class="font-body-md text-body-md overflow-x-hidden antialiased selection:bg-[#80182a] selection:text-[#f2cf6b] cursor-default">
+  <body class="font-body-md text-body-md bg-background text-on-background overflow-x-hidden antialiased selection:bg-[#6d28d9] selection:text-white cursor-default">
     <Accessibility />
-    <CyberBackground />
-    <CustomCursor />
     <slot />
     
     <script>
@@ -130,15 +126,6 @@ const ogImageUrl = new URL(image, Astro.site || Astro.url);
       initAnimations();
     </script>
     
-    <!-- GTranslate Settings -->
-    <script>
-      window.gtranslateSettings = {
-        "default_language": "es",
-        "languages": ["es", "en"],
-        "wrapper_selector": ".gtranslate_wrapper",
-        "alt_flags": {"en": "usa"}
-      };
-    </script>
-    <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+    <!-- GTranslate Settings removed: unused widget eliminated 1.36MB payload -->
   </body>
 </html>

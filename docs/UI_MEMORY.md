@@ -1,4 +1,4 @@
-# RenkaiDev Web - UI Memory & Style Guide
+# naxo16 Web - UI Memory & Style Guide
 
 Este documento sirve como referencia para mantener la consistencia visual y arquitectónica en futuras sesiones de desarrollo (creación de nuevas vistas, componentes o secciones).
 

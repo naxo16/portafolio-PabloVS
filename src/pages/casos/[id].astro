@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import FiscalisCanvasViewer from '../../components/FiscalisCanvasViewer.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -20,24 +19,19 @@ const { Content } = await render(study);
 <Layout title={`${study.data.title} | Caso de Estudio`} description={study.data.description}>
   <Header />
   
-  <main class="pt-24 md:pt-28">
+  <main id="main" class="pt-20 md:pt-24">
     <article class="py-section-gap px-gutter max-w-container-max mx-auto animate-on-scroll">
       
       <!-- Back button -->
-      <div class="mb-12">
-        <a href="/casos" class="inline-flex items-center text-primary font-code-sm text-sm hover:-translate-x-2 transition-transform duration-300">
-          <span class="material-symbols-outlined notranslate mr-2" translate="no">arrow_back</span>
+      <div class="mb-8">
+        <a href="/casos" class="inline-flex items-center text-primary font-code-sm text-sm font-semibold hover:-translate-x-1 transition-transform duration-200">
+          <span class="material-symbols-outlined notranslate mr-2 text-[18px]" translate="no">arrow_back</span>
           Volver a Casos de Estudio
         </a>
       </div>
 
-      <div class="glass-card p-12 md:p-16 rounded-2xl relative overflow-hidden">
-        <!-- Glow effect -->
-        <div class="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
-          <div class="w-64 h-64 bg-primary/30 rounded-full blur-[100px]"></div>
-        </div>
-
-        <header class="mb-16 border-b border-outline-variant/20 pb-12 relative z-10">
+      <div class="glass-card p-8 md:p-14 rounded-2xl relative overflow-hidden">
+        <header class="mb-12 border-b border-outline-variant/50 pb-10 relative z-10">
           <div class="flex flex-wrap gap-4 items-center mb-6">
             <span class="font-code-sm text-sm px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
               {study.data.status}
@@ -76,7 +70,7 @@ const { Content } = await render(study);
                 href={study.data.url} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold hover:shadow-[0_0_25px_rgba(203,161,53,0.5)] hover:bg-white hover:text-primary-container transition-all group"
+                class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-semibold hover:bg-secondary transition-colors group"
               >
                 <span class="material-symbols-outlined notranslate text-[20px]" translate="no">open_in_new</span>
                 <span>Ver vista previa en vivo ({study.data.url.replace(/^https?:\/\//, '')})</span>
@@ -84,12 +78,6 @@ const { Content } = await render(study);
             </div>
           )}
         </header>
-
-        {study.id === 'fiscalis' && (
-          <div class="relative z-10 mb-12">
-            <FiscalisCanvasViewer />
-          </div>
-        )}
 
         <div class="markdown-content relative z-10">
           <Content />
@@ -121,8 +109,8 @@ const { Content } = await render(study);
   }
 
   .markdown-content blockquote {
-    border-left: 4px solid var(--color-primary, #cba135);
-    background: rgba(203, 161, 53, 0.08);
+    border-left: 3px solid var(--color-primary, #6d28d9);
+    background: #f5f3ff;
     padding: 1.25rem 1.5rem;
     border-radius: 0 0.75rem 0.75rem 0;
     margin: 1.5rem 0 2rem 0;
@@ -130,7 +118,7 @@ const { Content } = await render(study);
 
   .markdown-content blockquote p {
     margin-bottom: 0.5rem;
-    color: var(--color-on-surface, #ffffff);
+    color: var(--color-on-surface, #0b0b0f);
     font-size: 1rem;
     line-height: 1.7;
   }
